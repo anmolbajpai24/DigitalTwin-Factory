@@ -296,7 +296,7 @@ ModelImporter:
       maskSource: {instanceID: 0}
       additiveReferencePoseFrame: 0
     - serializedVersion: 16
-      name: Roof_Control|Roof_Open_Close
+      name: Roof_Close
       takeName: Roof_Control|Roof_Open_Close
       internalID: 703856189178398851
       firstFrame: 145
