@@ -1,0 +1,9 @@
+{
+    "name": "Kloudspot.DigitalTwin.Runtime",
+    "rootNamespace": "Kloudspot.DigitalTwin",
+    "references": [
+        "Unity.InputSystem",
+        "Unity.Cinemachine"
+    ],
+    "autoReferenced": true
+}

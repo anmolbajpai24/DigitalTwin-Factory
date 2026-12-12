@@ -1,0 +1,12 @@
+{
+    "name": "Kloudspot.DigitalTwin.Editor",
+    "rootNamespace": "Kloudspot.DigitalTwin.Editor",
+    "references": [
+        "Kloudspot.DigitalTwin.Runtime",
+        "Unity.Timeline"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": true
+}
