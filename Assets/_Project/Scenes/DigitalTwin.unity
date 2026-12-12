@@ -2155,6 +2155,8 @@ GameObject:
   - component: {fileID: 1853082521}
   - component: {fileID: 1853082524}
   - component: {fileID: 1853082523}
+  - component: {fileID: 1853082526}
+  - component: {fileID: 1853082525}
   m_Layer: 0
   m_Name: AppRoot
   m_TagString: Untagged
@@ -2218,6 +2220,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Kloudspot.DigitalTwin.Runtime::Kloudspot.DigitalTwin.Core.AppRoot
   roof: {fileID: 160512082}
   cameras: {fileID: 1879370272}
+  zones: {fileID: 1853082521}
+  machineStatus: {fileID: 1853082526}
+  weather: {fileID: 1853082525}
+  telemetryInterval: 2
+--- !u!114 &1853082525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1853082520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d31053a88ace26d459bd594e1b2e6933, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kloudspot.DigitalTwin.Runtime::Kloudspot.DigitalTwin.Weather.OpenMeteoWeatherService
+  latitude: 12.97
+  longitude: 77.59
+  timeoutSeconds: 8
+  refreshSeconds: 600
+--- !u!114 &1853082526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1853082520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d963fedb9d743749b4c24348a00f3ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kloudspot.DigitalTwin.Runtime::Kloudspot.DigitalTwin.Facility.MachineStatusPresenter
 --- !u!1 &1879370271
 GameObject:
   m_ObjectHideFlags: 0

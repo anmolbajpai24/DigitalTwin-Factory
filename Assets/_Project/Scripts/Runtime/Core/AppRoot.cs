@@ -1,5 +1,10 @@
+using System;
+using System.Linq;
 using Kloudspot.DigitalTwin.Camera;
 using Kloudspot.DigitalTwin.Facility;
+using Kloudspot.DigitalTwin.Telemetry;
+using Kloudspot.DigitalTwin.Weather;
+using Kloudspot.DigitalTwin.Web;
 using UnityEngine;
 
 namespace Kloudspot.DigitalTwin.Core
@@ -9,13 +14,42 @@ namespace Kloudspot.DigitalTwin.Core
     {
         [SerializeField] private RoofController roof;
         [SerializeField] private CameraDirector cameras;
+        [SerializeField] private ZoneRegistry zones;
+        [SerializeField] private MachineStatusPresenter machineStatus;
+        [SerializeField] private OpenMeteoWeatherService weather;
+        [SerializeField] private float telemetryInterval = 2f;
+
+        private SimulatedTelemetrySource telemetry;
 
         public ViewStateMachine Views { get; } = new();
         public CameraDirector Cameras => cameras;
+        public FacilityModel Facility { get; private set; }
+        public IWeatherService Weather => weather;
+        public WebBridge Web { get; } = new();
 
-        private void OnEnable() => Views.Changed += HandleViewChanged;
+        private void Awake()
+        {
+            telemetry = new SimulatedTelemetrySource(zones.Machines.Select(machine => machine.name));
+            Facility = new FacilityModel(telemetry);
+        }
 
-        private void OnDisable() => Views.Changed -= HandleViewChanged;
+        private void OnEnable()
+        {
+            Views.Changed += HandleViewChanged;
+            InvokeRepeating(nameof(TickTelemetry), telemetryInterval, telemetryInterval);
+        }
+
+        private void Start() => machineStatus.Bind(Facility, zones.Machines);
+
+        private void OnDisable()
+        {
+            Views.Changed -= HandleViewChanged;
+            CancelInvoke();
+        }
+
+        private void OnDestroy() => Facility?.Dispose();
+
+        private void TickTelemetry() => telemetry.Tick();
 
         private void HandleViewChanged(ViewChange change)
         {
@@ -23,6 +57,15 @@ namespace Kloudspot.DigitalTwin.Core
             else roof.Close();
 
             cameras.Show(change);
+
+            if (change.Current == ViewState.Cctv) RaiseCameraFeed(cameras.CctvPoints[change.CctvIndex]);
+        }
+
+        // UI icons will go through Views.ShowCctv too, so a click raises the same event as the C key.
+        private void RaiseCameraFeed(CctvCameraPoint point)
+        {
+            Web.RaiseCameraFeedClick(new CameraFeedPayload(point.CameraId, point.ZoneId, point.Label, point.StreamUrl,
+                point.Angle.Pitch, point.Angle.Yaw, DateTime.UtcNow));
         }
     }
 }
