@@ -47,8 +47,6 @@ The active platform is **Web**. To work on Windows, open File > Build Profiles, 
 
 EditMode tests (93) are in `Assets/_Project/Scripts/Tests/EditMode`; run them from Window > General > Test Runner.
 
-`com.unity.pipeline` in `Packages/manifest.json` is command-line tooling I used while building the project. The app doesn't use it.
-
 ## Building
 
 **Windows:** File > Build Profiles > Windows > Switch Platform > Build.
