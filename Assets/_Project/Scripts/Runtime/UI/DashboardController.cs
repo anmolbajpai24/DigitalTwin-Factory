@@ -19,6 +19,7 @@ namespace Kloudspot.DigitalTwin.UI
         private VisualElement zonePanel;
         private VisualElement cctvOverlay;
         private TopBarView topBar;
+        private ZoneUI zoneUi;
         private readonly List<IDisposable> panels = new();
 
         // Panels closed with their X stay closed until the view changes.
@@ -44,6 +45,9 @@ namespace Kloudspot.DigitalTwin.UI
             topBar = new TopBarView(root.Q("top-bar"), app);
 
             panels.Add(new FactoryOverviewView(factoryPanel, app.Facility, () => Dismiss(factoryPanel)));
+
+            zoneUi = new ZoneUI(zonePanel, app);
+            panels.Add(zoneUi);
 
             app.Views.Changed += HandleViewChanged;
             app.SetPointerBlocker(IsPointerOverUi);
@@ -76,6 +80,7 @@ namespace Kloudspot.DigitalTwin.UI
         private void Apply()
         {
             ViewState state = app.Views.State;
+            if (state == ViewState.Zone) zoneUi.Show(app.Views.Zone);
             Show(factoryPanel, state == ViewState.Overview || state == ViewState.Interior);
             Show(sitePanel, state == ViewState.Overview);
             Show(interiorPanel, state == ViewState.Interior);

@@ -1,5 +1,91 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:kt="Kloudspot.DigitalTwin.UI">
+    <kt:PanelHeader name="header" />
+    <kt:TabBar name="tabs" tabs="Production,People" />
     <ui:VisualElement class="panel-body">
-        <ui:Label class="w-600" text="Zone" />
+        <ui:VisualElement name="page-production">
+            <ui:VisualElement class="stat-row">
+                <ui:VisualElement class="stat">
+                    <kt:IconElement icon="server" class="stat__icon" />
+                    <ui:VisualElement><ui:Label name="machines" class="stat__value w-600" /><ui:Label name="machines-caption" class="muted" text="Machines" /></ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="stat stat--divided stat--good">
+                    <kt:IconElement icon="circle-play" class="stat__icon" />
+                    <ui:VisualElement><ui:Label name="running" class="stat__value w-600" /><ui:Label class="muted" text="Running" /></ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="stat stat--divided stat--warning">
+                    <kt:IconElement icon="circle-pause" class="stat__icon" />
+                    <ui:VisualElement><ui:Label name="idle" class="stat__value w-600" /><ui:Label class="muted" text="Idle" /></ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="stat stat--divided stat--bad">
+                    <kt:IconElement icon="circle-alert" class="stat__icon" />
+                    <ui:VisualElement><ui:Label name="fault" class="stat__value w-600" /><ui:Label class="muted" text="Fault" /></ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="card rate">
+                <kt:IconElement icon="box" class="rate__icon" />
+                <ui:VisualElement>
+                    <ui:Label class="w-500" text="Production Rate" />
+                    <ui:VisualElement class="rate__line">
+                        <ui:Label name="rate" class="rate__value w-700" />
+                        <ui:Label name="rate-change" class="rate__change w-600" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <kt:AreaLineChart name="sparkline" sparkline="true" class="rate__spark" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="sensor-row">
+                <ui:VisualElement class="card sensor sensor--teal">
+                    <kt:IconElement icon="thermometer" class="sensor__icon" />
+                    <ui:VisualElement><ui:Label text="Temp" /><ui:Label name="temperature" class="sensor__value w-600" /></ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="card sensor sensor--teal sensor--middle">
+                    <kt:IconElement icon="activity" class="sensor__icon" />
+                    <ui:VisualElement><ui:Label text="Vibration" /><ui:Label name="vibration" class="sensor__value w-600" /></ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="card sensor sensor--green">
+                    <kt:IconElement icon="zap" class="sensor__icon" />
+                    <ui:VisualElement><ui:Label text="Power" /><ui:Label name="power" class="sensor__value w-600" /></ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="card card--last">
+                <ui:VisualElement class="card__row card__row--ruled">
+                    <ui:VisualElement class="card__heading">
+                        <kt:IconElement icon="chart-column" class="card__icon" />
+                        <ui:Label class="card__title w-500" text="Output Trend" />
+                    </ui:VisualElement>
+                    <ui:DropdownField name="range" class="range-menu" />
+                </ui:VisualElement>
+                <kt:AreaLineChart name="trend" class="trend" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="page-people">
+            <ui:VisualElement class="card">
+                <ui:VisualElement class="card__row">
+                    <ui:Label class="card__title w-500" text="Headcount" />
+                    <ui:Label name="headcount" class="headcount w-700" />
+                </ui:VisualElement>
+                <kt:OccupancySlider name="occupancy" />
+                <ui:VisualElement class="card__row card__row--below">
+                    <ui:Label name="threshold-text" class="muted" />
+                    <ui:Label name="footfall" class="muted" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="card">
+                <ui:VisualElement class="card__row">
+                    <ui:Label class="card__title w-500" text="Peak Hours" />
+                    <ui:Label name="peak-text" class="muted" />
+                </ui:VisualElement>
+                <kt:BarChart name="peak-chart" show-values="false" label-every="2" />
+            </ui:VisualElement>
+            <ui:VisualElement class="card card--last">
+                <ui:Label class="card__title w-500" text="Occupancy Today" />
+                <kt:AreaLineChart name="occupancy-chart" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="camera-buttons" class="camera-buttons" />
     </ui:VisualElement>
 </ui:UXML>

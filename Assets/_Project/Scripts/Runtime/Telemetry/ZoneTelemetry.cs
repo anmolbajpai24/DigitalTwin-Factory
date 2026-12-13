@@ -8,7 +8,7 @@ namespace Kloudspot.DigitalTwin.Telemetry
         public const int FirstShiftHour = 6;
 
         public ZoneTelemetry(float outputPerHour, float outputChangePercent, float temperatureC, float vibrationMmPerSec,
-            float powerKw, int occupancy, int capacity, int footfallToday, IReadOnlyList<float> outputTrend, IReadOnlyList<int> hourlyHeadcount)
+            float powerKw, int occupancy, int capacity, int footfallToday, IReadOnlyList<float> outputHistory, IReadOnlyList<int> hourlyHeadcount)
         {
             OutputPerHour = outputPerHour;
             OutputChangePercent = outputChangePercent;
@@ -18,7 +18,7 @@ namespace Kloudspot.DigitalTwin.Telemetry
             Occupancy = occupancy;
             Capacity = capacity;
             FootfallToday = footfallToday;
-            OutputTrend = outputTrend;
+            OutputHistory = outputHistory;
             HourlyHeadcount = hourlyHeadcount;
         }
 
@@ -31,8 +31,11 @@ namespace Kloudspot.DigitalTwin.Telemetry
         public int Capacity { get; }
         public int FootfallToday { get; }
 
-        // Last hour in 10 minute steps, oldest first.
-        public IReadOnlyList<float> OutputTrend { get; }
+        public const int StepsPerHour = 6;
+        public const int HistoryHours = 8;
+
+        // Output per hour over the last eight hours in 10 minute steps, oldest first.
+        public IReadOnlyList<float> OutputHistory { get; }
 
         // One value per hour of the day shift, starting at FirstShiftHour.
         public IReadOnlyList<int> HourlyHeadcount { get; }
