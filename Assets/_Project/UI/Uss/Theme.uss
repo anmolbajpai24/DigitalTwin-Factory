@@ -236,3 +236,144 @@ Label {
 }
 
 .cctv-overlay.panel--hidden { opacity: 0; translate: 0 12px; }
+
+/* Controls */
+.hidden { display: none; }
+
+.status-dot { width: 10px; height: 10px; flex-shrink: 0; border-radius: 5px; }
+.gallery .status-dot { margin-right: var(--space-s); }
+.status-dot--good { background-color: var(--status-green); }
+.status-dot--warning { background-color: var(--status-amber); }
+.status-dot--bad { background-color: var(--status-red); }
+.status-dot--neutral { background-color: var(--status-grey); }
+
+.panel-header {
+    flex-direction: row;
+    align-items: center;
+    height: 48px;
+    padding: 0 var(--space-m) 0 var(--space-l);
+    background-color: var(--color-panel-header);
+    border-bottom-width: 1px;
+    border-color: var(--color-divider);
+    border-top-left-radius: var(--radius-panel);
+    border-top-right-radius: var(--radius-panel);
+}
+
+.panel-header__icon { width: 26px; height: 26px; margin-right: var(--space-m); }
+.panel-header__title { flex-grow: 1; margin-left: var(--space-s); font-size: var(--font-title); }
+
+.panel-header__close {
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 5px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: var(--radius-control);
+}
+
+.panel-header__close:hover { background-color: var(--color-control-hover); }
+
+.kpi { flex-grow: 1; flex-basis: 0; align-items: center; }
+.kpi__icon { width: 26px; height: 26px; margin-bottom: var(--space-s); }
+.kpi__value { font-size: var(--font-value); }
+.kpi__caption { margin-top: 2px; color: var(--color-text-muted); }
+
+.donut {
+    width: 112px;
+    height: 112px;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    --ring-thickness: 16;
+    --segment-0: var(--status-green);
+    --segment-1: var(--status-amber);
+    --segment-2: var(--status-red);
+    --segment-3: var(--status-grey);
+}
+
+.donut__value { font-size: 22px; -unity-text-align: middle-center; }
+.donut__caption { color: var(--color-text-muted); font-size: var(--font-small); -unity-text-align: middle-center; }
+
+.chart {
+    height: 140px;
+    flex-shrink: 0;
+    --chart-grid: var(--color-grid);
+    --bar-top: var(--color-blue);
+    --bar-bottom: var(--color-blue-deep);
+    --bar-highlight: var(--status-amber);
+    --line-color: var(--color-blue);
+    --fill-top: rgba(70, 166, 250, 0.35);
+    --fill-bottom: rgba(70, 166, 250, 0.04);
+    --point-color: #f9fbfd;
+}
+
+.chart__axis-label {
+    position: absolute;
+    width: 32px;
+    translate: 0 -50%;
+    -unity-text-align: middle-right;
+    font-size: var(--font-small);
+    color: var(--color-text-muted);
+}
+
+.chart__category-label {
+    position: absolute;
+    width: 72px;
+    translate: -50% 0;
+    -unity-text-align: upper-center;
+    font-size: var(--font-small);
+    color: var(--color-text-muted);
+}
+
+.chart__value-label {
+    position: absolute;
+    width: 48px;
+    height: 14px;
+    translate: -50% -100%;
+    -unity-text-align: lower-center;
+    font-size: 11px;
+    color: var(--color-text-muted);
+}
+
+.meter {
+    height: 12px;
+    flex-shrink: 0;
+    --meter-track: var(--color-track);
+    --meter-good: var(--status-green);
+    --meter-warning: var(--status-amber);
+    --meter-bad: var(--status-red);
+    --meter-marker: var(--color-text);
+}
+
+.tab-bar { flex-direction: row; border-bottom-width: 1px; border-color: var(--color-divider); }
+
+.tab-bar__tab {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 34px;
+    margin: 0;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0 0 2px 0;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 0;
+    color: var(--color-text-muted);
+}
+
+.tab-bar__tab:hover { background-color: var(--color-control-hover); }
+.tab-bar__tab--selected { border-color: var(--color-blue); color: var(--color-text); }
+
+/* Gallery, for previewing controls in UI Builder */
+.gallery { flex-direction: row; flex-wrap: wrap; align-items: flex-start; padding: var(--space-l); background-color: #1d252d; }
+
+.gallery__item {
+    width: 408px;
+    margin: 0 var(--space-m) var(--space-m) 0;
+    padding: var(--space-m);
+    background-color: var(--color-card);
+    border-width: 1px;
+    border-color: var(--color-card-border);
+    border-radius: var(--radius-card);
+}
+
+.gallery__row { flex-direction: row; }

@@ -1,0 +1,40 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:kt="Kloudspot.DigitalTwin.UI">
+    <ui:Style src="../../Uss/Theme.uss" />
+    <ui:VisualElement class="gallery">
+        <ui:VisualElement class="gallery__item">
+            <kt:PanelHeader title="Factory Overview" icon="factory" tone="Good" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gallery__item gallery__row">
+            <kt:KpiTile icon="factory" value="12,450 pcs" caption="Production" />
+            <kt:KpiTile icon="settings" value="92%" caption="Efficiency" />
+            <kt:KpiTile icon="zap" value="320 kW" caption="Power" />
+            <kt:KpiTile icon="triangle-alert" value="2" caption="Active Alerts" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gallery__item gallery__row">
+            <kt:StatusDot tone="Good" />
+            <kt:StatusDot tone="Warning" />
+            <kt:StatusDot tone="Bad" />
+            <kt:StatusDot tone="Neutral" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gallery__item">
+            <kt:DonutChart values="16,2,2,2" centre-value="22" centre-caption="Machines" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gallery__item">
+            <kt:BarChart values="880,620,500,340" categories="Assembly,Packaging,Inspection,Storage" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gallery__item">
+            <kt:AreaLineChart values="600,760,820,890,960,1040,1110" categories="11:00,11:10,11:20,11:30,11:40,11:50,12:00" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gallery__item">
+            <kt:AreaLineChart sparkline="true" values="1080,1110,1095,1130,1120,1140,1150" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gallery__item">
+            <kt:OccupancySlider fill="0.45" threshold="0.9" tone="Good" />
+            <kt:OccupancySlider fill="0.75" threshold="0.9" tone="Warning" />
+            <kt:OccupancySlider fill="0.95" threshold="0.9" tone="Bad" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gallery__item">
+            <kt:TabBar tabs="Production,People" selected="0" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
