@@ -37,30 +37,9 @@ The brief is `Docs/Reference/Digital twin Requirements.docx`. Paths are under `A
 | **CCTV:** camera moves to CCTV points by pitch/yaw (`ZoneCameraAngle`); clicking an icon sends `ON_CameraFeed_CLICK` to the web page | `CctvCameraPoint` (holds a `ZoneCameraAngle`), `CameraAngleRig`, CCTV icons in `MarkersView`, `AppRoot.RaiseCameraFeed`, `WebBridge`, `CameraFeedPayload`, `Plugins/WebGL/KloudspotBridge.jslib`, drawer in `Assets/WebGLTemplates/KloudspotShell/` |
 | **Weather:** free API through `UnityWebRequest`; temperature, humidity, condition and icon on the overview UI next to the sensors | `OpenMeteoWeatherService`, `OpenMeteoParser`, `WmoWeatherCodes`, `WeatherIcons`, `LocationParser`, weather card in `SiteStatusView` |
 
-## Controls
-
-**Mouse**
-- Left-drag to orbit, scroll to zoom (Overview and Interior). Drags and scrolls that start on a panel are ignored.
-- Click the tooltip above the roof to open the interior, a zone pin to open that zone, or a camera icon to open that camera.
-- Click a zone row in the Interior panel to open that zone.
-
-**Keyboard**
-
-| Key | Action |
-|---|---|
-| H | Home (Overview, roof closes) |
-| R | Open or close the roof |
-| 1 to 4 | Assembly, Packaging, Inspection, Storage |
-| C | Next CCTV camera |
-| Esc | Back one level |
-
-**Top bar:** Home, breadcrumb, roof toggle, zone buttons 1 to 4, a camera list, weather and clock. The buttons call the same methods as the keys.
-
-**Web page buttons:** Home, Roof, Assembly, Packaging, Inspection and Storage call into Unity with `unityInstance.SendMessage("WebBridge", ...)`. The page can also call `OpenCamera("CAM-05")`.
-
 ## Setup
 
-1. Unity **6000.7.0f1** with URP 17.7. Add Web Build Support in Unity Hub if you want to build for the browser.
+1. Unity 6.7 LTS (6000.7.0f1), URP 17.7. Add Web Build Support in Unity Hub if you want to build for the browser.
 2. Open the project folder in Unity Hub.
 3. Open `Assets/_Project/Scenes/DigitalTwin.unity` and press Play. The Game view works best at 16:9.
 
@@ -97,6 +76,62 @@ git add -A && git commit -m "Deploy web build" && git push -u origin gh-pages
 ```
 
 In the repository settings, Pages is set to deploy from the `gh-pages` branch, root folder. `.nojekyll` stops Pages from running Jekyll over the build.
+
+## Project structure
+
+My code and assets are under `Assets/_Project`, and the web page template is in `Assets/WebGLTemplates`. There are three assembly definitions, and the code uses the namespaces `Kloudspot.DigitalTwin.Core`, `.Camera`, `.Facility`, `.Telemetry`, `.Weather`, `.UI` and `.Web`.
+
+```
+Assets/
+  _Project/
+    Art/                   Factory model (factory_.fbx) and its materials, as provided
+    Plugins/WebGL/         KloudspotBridge.jslib: sends events to the page, asks the browser for location
+    Scenes/                DigitalTwin.unity (the only scene) and its volume profile
+    Scripts/
+      Runtime/             Kloudspot.DigitalTwin.Runtime.asmdef
+        Camera/            Cinemachine views, camera angles, CCTV mounts, orbit input
+        Core/              AppRoot, ViewStateMachine, keyboard shortcuts
+        Facility/          Zones from object names, roof controller, interior lights, machine lamps
+        Telemetry/         ITelemetrySource, the simulated source, FacilityModel, occupancy rules
+        UI/                Dashboard controller, one view class per panel, marker layer
+          Controls/        Custom UI Toolkit controls: charts, KPI tile, panel header, tab bar
+        Weather/           Open-Meteo service, response parser, WMO codes, location parsing
+        Web/               WebBridge, camera payload, inbound web commands
+      Editor/              Kloudspot.DigitalTwin.Editor.asmdef: scene validator menu item
+      Tests/EditMode/      Kloudspot.DigitalTwin.Tests.EditMode.asmdef: 93 EditMode tests
+    Timeline/              RoofOpen and RoofClose timelines, lightSwitch signals
+    UI/
+      Uxml/                AppShell and one UXML per panel; Dev/ControlsGallery for UI Builder
+      Uss/                 Theme.uss: colour, spacing and radius variables, all styles
+      Theme/               Runtime theme (.tss)
+      Icons/, Fonts/       Lucide icons and Inter, with their licences
+  WebGLTemplates/
+    KloudspotShell/        The web page around the canvas: header, camera feed drawer, event log
+Docs/
+  Reference/               The brief and the UI mockup
+  Screenshots/             Screenshots used in this README
+```
+
+## Controls
+
+**Mouse**
+- Left-drag to orbit, scroll to zoom (Overview and Interior). Drags and scrolls that start on a panel are ignored.
+- Click the tooltip above the roof to open the interior, a zone pin to open that zone, or a camera icon to open that camera.
+- Click a zone row in the Interior panel to open that zone.
+
+**Keyboard**
+
+| Key | Action |
+|---|---|
+| H | Home (Overview, roof closes) |
+| R | Open or close the roof |
+| 1 to 4 | Assembly, Packaging, Inspection, Storage |
+| C | Next CCTV camera |
+| Esc | Back one level |
+
+**Top bar:** Home, breadcrumb, roof toggle, zone buttons 1 to 4, a camera list, weather and clock. The buttons call the same methods as the keys.
+
+**Web page buttons:** Home, Roof, Assembly, Packaging, Inspection and Storage call into Unity with `unityInstance.SendMessage("WebBridge", ...)`. The page can also call `OpenCamera("CAM-05")`.
 
 ## How it works
 
@@ -162,8 +197,7 @@ A real feed needs one new class that implements `ITelemetrySource`: it exposes t
 - All plant data and the camera video are simulated. The feed drawer draws noise, not a stream.
 - Markers have no occlusion test, so a zone pin or camera icon can show through a wall.
 - Desktop only. There is no touch input for orbit and zoom, and the page shows a "best on desktop" note on small screens.
-- On the web, the arrow in front of the production change (for example "+3.8%") draws as a bar. The bundled Inter font has no triangle glyph and the web build has no fallback font.
-- Only the Web build has been made and tested. The Windows build uses the same scene and settings but hasn't been built.
+- This submission is tested as a Web build and in the Editor. The Windows build uses the same scene and settings.
 - The panels follow the mockup's layout and colours but are flatter: no bevelled border, gradient or drop shadow, and the icons are outline icons rather than the mockup's solid ones.
 - The first web load downloads about 56 MB, because the build is uncompressed for GitHub Pages.
 
