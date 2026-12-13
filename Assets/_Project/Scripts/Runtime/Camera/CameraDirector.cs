@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Kloudspot.DigitalTwin.Core;
 using Kloudspot.DigitalTwin.Facility;
@@ -19,6 +20,8 @@ namespace Kloudspot.DigitalTwin.Camera
         [SerializeField] private CctvCameraPoint[] cctvPoints;
 
         public IReadOnlyList<CctvCameraPoint> CctvPoints => cctvPoints;
+
+        public void SetPointerBlocker(Func<Vector2, bool> isOverUi) => orbitInput.IsPointerOverUi = isOverUi;
 
         public void Show(ViewChange change)
         {

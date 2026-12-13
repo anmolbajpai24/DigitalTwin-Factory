@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Kloudspot.DigitalTwin.Camera;
 using Kloudspot.DigitalTwin.Facility;
@@ -20,17 +21,23 @@ namespace Kloudspot.DigitalTwin.Core
         [SerializeField] private float telemetryInterval = 2f;
 
         private SimulatedTelemetrySource telemetry;
+        private CameraInfo[] cameraCatalog;
 
         public ViewStateMachine Views { get; } = new();
         public CameraDirector Cameras => cameras;
         public FacilityModel Facility { get; private set; }
         public IWeatherService Weather => weather;
+        public ZoneRegistry Zones => zones;
+        public IReadOnlyList<CameraInfo> CameraCatalog => cameraCatalog;
         public WebBridge Web { get; } = new();
 
         private void Awake()
         {
             telemetry = new SimulatedTelemetrySource(zones.Machines.Select(machine => machine.name));
             Facility = new FacilityModel(telemetry);
+            cameraCatalog = cameras.CctvPoints
+                .Select((point, i) => new CameraInfo(i, point.CameraId, point.Label, point.ZoneId, point.Angle.Pivot))
+                .ToArray();
         }
 
         private void OnEnable()
@@ -49,6 +56,8 @@ namespace Kloudspot.DigitalTwin.Core
 
         private void OnDestroy() => Facility?.Dispose();
 
+        public void SetPointerBlocker(Func<Vector2, bool> isOverUi) => cameras.SetPointerBlocker(isOverUi);
+
         private void TickTelemetry() => telemetry.Tick();
 
         private void HandleViewChanged(ViewChange change)
@@ -61,7 +70,7 @@ namespace Kloudspot.DigitalTwin.Core
             if (change.Current == ViewState.Cctv) RaiseCameraFeed(cameras.CctvPoints[change.CctvIndex]);
         }
 
-        // UI icons will go through Views.ShowCctv too, so a click raises the same event as the C key.
+        // UI icons go through Views.ShowCctv too, so a click raises the same event as the C key.
         private void RaiseCameraFeed(CctvCameraPoint point)
         {
             Web.RaiseCameraFeedClick(new CameraFeedPayload(point.CameraId, point.ZoneId, point.Label, point.StreamUrl,

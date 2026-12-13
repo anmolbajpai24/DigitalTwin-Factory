@@ -1,0 +1,41 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Template name="FactoryOverview" src="FactoryOverview.uxml" />
+    <ui:Template name="SiteStatus" src="SiteStatus.uxml" />
+    <ui:Template name="InteriorPanel" src="InteriorPanel.uxml" />
+    <ui:Template name="ZoneUI" src="ZoneUI.uxml" />
+    <ui:Template name="CctvOverlay" src="CctvOverlay.uxml" />
+    <ui:Style src="../Uss/Theme.uss" />
+
+    <ui:VisualElement name="shell" class="shell" picking-mode="Ignore">
+        <ui:VisualElement name="marker-layer" class="shell" picking-mode="Ignore" />
+
+        <ui:Instance template="CctvOverlay" name="cctv-overlay" class="cctv-overlay" picking-mode="Ignore" />
+        <ui:Instance template="FactoryOverview" name="factory-panel" class="dock-panel dock-panel--left" />
+        <ui:Instance template="SiteStatus" name="site-panel" class="dock-panel dock-panel--right" />
+        <ui:Instance template="InteriorPanel" name="interior-panel" class="dock-panel dock-panel--right" />
+        <ui:Instance template="ZoneUI" name="zone-panel" class="dock-panel dock-panel--right" />
+
+        <ui:VisualElement name="top-bar" class="top-bar">
+            <ui:Button name="home-button" class="bar-button" focusable="false">
+                <ui:VisualElement class="icon icon--house" picking-mode="Ignore" />
+                <ui:Label text="Home" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Label name="breadcrumb" class="breadcrumb w-600" text="Overview" />
+            <ui:VisualElement class="spacer" picking-mode="Ignore" />
+            <ui:Button name="roof-button" class="bar-button" focusable="false">
+                <ui:VisualElement class="icon icon--layers" picking-mode="Ignore" />
+                <ui:Label name="roof-label" text="Open roof" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="zone-button-1" class="bar-button" focusable="false" text="1  Assembly" />
+            <ui:Button name="zone-button-2" class="bar-button" focusable="false" text="2  Packaging" />
+            <ui:Button name="zone-button-3" class="bar-button" focusable="false" text="3  Inspection" />
+            <ui:Button name="zone-button-4" class="bar-button" focusable="false" text="4  Storage" />
+            <ui:DropdownField name="camera-menu" class="camera-menu" />
+            <ui:VisualElement name="weather-chip" class="chip">
+                <ui:VisualElement name="weather-icon" class="icon" />
+                <ui:Label name="weather-text" text="--" />
+            </ui:VisualElement>
+            <ui:Label name="clock" class="clock w-600" text="--:--:--" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

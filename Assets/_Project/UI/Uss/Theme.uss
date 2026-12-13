@@ -1,0 +1,238 @@
+/* Colours, radii and spacing sampled from Docs/Reference/Test Ui.png, scaled to 440 px panels. */
+:root {
+    --color-panel: rgba(32, 39, 47, 0.96);
+    --color-panel-header: #2b333d;
+    --color-panel-border: #6f7d8b;
+    --color-divider: #3a434d;
+    --color-card: #252f39;
+    --color-card-border: #37424d;
+    --color-control: #28333c;
+    --color-control-hover: #33414d;
+    --color-control-active: #2c5777;
+    --color-track: #171d23;
+    --color-grid: #36424c;
+
+    --color-text: #f4f6f8;
+    --color-text-muted: #c3cbd3;
+
+    --color-blue: #46a6fa;
+    --color-blue-deep: #338ddd;
+    --color-teal: #12d7c0;
+    --status-green: #4fd053;
+    --status-amber: #fbb909;
+    --status-red: #fb4641;
+    --status-grey: #b0b2b6;
+
+    --radius-panel: 10px;
+    --radius-card: 7px;
+    --radius-control: 5px;
+
+    --space-xs: 4px;
+    --space-s: 8px;
+    --space-m: 12px;
+    --space-l: 16px;
+    --space-edge: 24px;
+
+    --font-title: 21px;
+    --font-value: 19px;
+    --font-heading: 16px;
+    --font-body: 13px;
+    --font-small: 12px;
+
+    --panel-width: 440px;
+    --bar-height: 52px;
+
+    -unity-font-definition: url("../Fonts/Inter-400.ttf");
+    color: var(--color-text);
+    font-size: var(--font-body);
+}
+
+.w-500 { -unity-font-definition: url("../Fonts/Inter-500.ttf"); }
+.w-600 { -unity-font-definition: url("../Fonts/Inter-600.ttf"); }
+.w-700 { -unity-font-definition: url("../Fonts/Inter-700.ttf"); }
+
+Label {
+    margin: 0;
+    padding: 0;
+}
+
+.muted { color: var(--color-text-muted); }
+
+.icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    -unity-background-image-tint-color: var(--color-text);
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.icon--activity { background-image: url("../Icons/icon-activity.png"); }
+.icon--arrow-left { background-image: url("../Icons/icon-arrow-left.png"); }
+.icon--bot { background-image: url("../Icons/icon-bot.png"); }
+.icon--box { background-image: url("../Icons/icon-box.png"); }
+.icon--building-2 { background-image: url("../Icons/icon-building-2.png"); }
+.icon--cctv { background-image: url("../Icons/icon-cctv.png"); }
+.icon--chart-column { background-image: url("../Icons/icon-chart-column.png"); }
+.icon--chart-line { background-image: url("../Icons/icon-chart-line.png"); }
+.icon--chevron-down { background-image: url("../Icons/icon-chevron-down.png"); }
+.icon--circle-alert { background-image: url("../Icons/icon-circle-alert.png"); }
+.icon--circle-dot { background-image: url("../Icons/icon-circle-dot.png"); }
+.icon--circle-pause { background-image: url("../Icons/icon-circle-pause.png"); }
+.icon--circle-play { background-image: url("../Icons/icon-circle-play.png"); }
+.icon--clock { background-image: url("../Icons/icon-clock.png"); }
+.icon--cloud-drizzle { background-image: url("../Icons/icon-cloud-drizzle.png"); }
+.icon--cloud-fog { background-image: url("../Icons/icon-cloud-fog.png"); }
+.icon--cloud-lightning { background-image: url("../Icons/icon-cloud-lightning.png"); }
+.icon--cloud-moon { background-image: url("../Icons/icon-cloud-moon.png"); }
+.icon--cloud-rain { background-image: url("../Icons/icon-cloud-rain.png"); }
+.icon--cloud-snow { background-image: url("../Icons/icon-cloud-snow.png"); }
+.icon--cloud-sun { background-image: url("../Icons/icon-cloud-sun.png"); }
+.icon--cloud { background-image: url("../Icons/icon-cloud.png"); }
+.icon--droplets { background-image: url("../Icons/icon-droplets.png"); }
+.icon--factory { background-image: url("../Icons/icon-factory.png"); }
+.icon--flask-conical { background-image: url("../Icons/icon-flask-conical.png"); }
+.icon--gauge { background-image: url("../Icons/icon-gauge.png"); }
+.icon--house { background-image: url("../Icons/icon-house.png"); }
+.icon--layers { background-image: url("../Icons/icon-layers.png"); }
+.icon--lightbulb { background-image: url("../Icons/icon-lightbulb.png"); }
+.icon--locate-fixed { background-image: url("../Icons/icon-locate-fixed.png"); }
+.icon--map-pin { background-image: url("../Icons/icon-map-pin.png"); }
+.icon--monitor { background-image: url("../Icons/icon-monitor.png"); }
+.icon--moon { background-image: url("../Icons/icon-moon.png"); }
+.icon--package { background-image: url("../Icons/icon-package.png"); }
+.icon--server { background-image: url("../Icons/icon-server.png"); }
+.icon--settings { background-image: url("../Icons/icon-settings.png"); }
+.icon--shield-check { background-image: url("../Icons/icon-shield-check.png"); }
+.icon--sun { background-image: url("../Icons/icon-sun.png"); }
+.icon--thermometer { background-image: url("../Icons/icon-thermometer.png"); }
+.icon--trending-up { background-image: url("../Icons/icon-trending-up.png"); }
+.icon--triangle-alert { background-image: url("../Icons/icon-triangle-alert.png"); }
+.icon--truck { background-image: url("../Icons/icon-truck.png"); }
+.icon--user-check { background-image: url("../Icons/icon-user-check.png"); }
+.icon--users { background-image: url("../Icons/icon-users.png"); }
+.icon--video { background-image: url("../Icons/icon-video.png"); }
+.icon--warehouse { background-image: url("../Icons/icon-warehouse.png"); }
+.icon--wind { background-image: url("../Icons/icon-wind.png"); }
+.icon--x { background-image: url("../Icons/icon-x.png"); }
+.icon--zap { background-image: url("../Icons/icon-zap.png"); }
+
+/* Shell */
+.shell {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.top-bar {
+    position: absolute;
+    left: var(--space-edge);
+    right: var(--space-edge);
+    top: var(--space-m);
+    height: var(--bar-height);
+    flex-direction: row;
+    align-items: center;
+    padding: 0 var(--space-m);
+    background-color: var(--color-panel);
+    border-width: 1px;
+    border-color: var(--color-panel-border);
+    border-radius: var(--radius-panel);
+}
+
+.bar-button {
+    flex-direction: row;
+    align-items: center;
+    height: 32px;
+    margin: 0 var(--space-xs) 0 0;
+    padding: 0 var(--space-m);
+    background-color: var(--color-control);
+    border-width: 1px;
+    border-color: var(--color-card-border);
+    border-radius: var(--radius-control);
+    color: var(--color-text);
+    font-size: var(--font-body);
+}
+
+.bar-button:hover { background-color: var(--color-control-hover); }
+.bar-button:active { background-color: var(--color-control-active); }
+
+.bar-button--active {
+    background-color: var(--color-control-active);
+    border-color: var(--color-blue);
+}
+
+.bar-button > .icon { margin-right: var(--space-s); }
+
+.breadcrumb {
+    margin: 0 var(--space-l);
+    font-size: var(--font-heading);
+}
+
+.spacer { flex-grow: 1; }
+
+.camera-menu {
+    width: 232px;
+    margin: 0 var(--space-m) 0 var(--space-s);
+}
+
+.camera-menu > .unity-base-field__input {
+    height: 32px;
+    background-color: var(--color-control);
+    border-color: var(--color-card-border);
+    border-radius: var(--radius-control);
+    color: var(--color-text);
+}
+
+.camera-menu .unity-base-popup-field__arrow {
+    -unity-background-image-tint-color: var(--color-text);
+}
+
+.chip {
+    flex-direction: row;
+    align-items: center;
+    margin-right: var(--space-l);
+}
+
+.chip > .icon { margin-right: var(--space-s); }
+
+.clock {
+    width: 72px;
+    -unity-text-align: middle-right;
+    font-size: var(--font-heading);
+}
+
+/* Docked panels */
+.dock-panel {
+    position: absolute;
+    top: 76px;
+    width: var(--panel-width);
+    background-color: var(--color-panel);
+    border-width: 1px;
+    border-color: var(--color-panel-border);
+    border-radius: var(--radius-panel);
+    transition-property: opacity, translate;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+}
+
+.dock-panel--left { left: var(--space-edge); }
+.dock-panel--right { right: var(--space-edge); }
+
+.dock-panel--left.panel--hidden { opacity: 0; translate: -32px 0; }
+.dock-panel--right.panel--hidden { opacity: 0; translate: 32px 0; }
+
+.panel-body { padding: var(--space-m); }
+
+/* CCTV overlay */
+.cctv-overlay {
+    position: absolute;
+    left: var(--space-edge);
+    right: var(--space-edge);
+    top: 76px;
+    bottom: var(--space-edge);
+    transition-property: opacity, translate;
+    transition-duration: 0.2s;
+}
+
+.cctv-overlay.panel--hidden { opacity: 0; translate: 0 12px; }
