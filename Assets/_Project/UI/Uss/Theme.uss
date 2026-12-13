@@ -545,3 +545,88 @@ Label {
 .lights { flex-direction: row; align-items: center; }
 .lights__icon { margin-right: var(--space-s); -unity-background-image-tint-color: var(--status-grey); }
 .lights__icon--on { -unity-background-image-tint-color: var(--status-amber); }
+
+/* 3D markers */
+.marker { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.marker__body { position: absolute; left: 0; top: 0; translate: -50% -100%; }
+
+.tooltip-card, .zone-pin {
+    flex-direction: column;
+    margin: 0;
+    padding: var(--space-s) var(--space-m);
+    background-color: var(--color-panel);
+    border-width: 1px;
+    border-color: var(--color-panel-border);
+    border-radius: var(--radius-card);
+    color: var(--color-text);
+    font-size: var(--font-body);
+}
+
+.tooltip-card { align-items: flex-start; min-width: 168px; }
+.tooltip-card__row { flex-direction: row; align-items: center; }
+.tooltip-card__row > .status-dot { margin-right: var(--space-s); }
+.tooltip-card:hover, .zone-pin:hover { border-color: var(--color-blue); background-color: var(--color-control-hover); }
+
+.zone-pin { flex-direction: row; align-items: center; }
+.zone-pin > .status-dot { margin-right: var(--space-s); }
+.zone-pin > .muted { margin-left: var(--space-s); }
+
+.cctv-icon {
+    flex-direction: row;
+    align-items: center;
+    margin: 0;
+    padding: 4px 8px 4px 6px;
+    background-color: var(--color-panel);
+    border-width: 1px;
+    border-color: var(--color-panel-border);
+    border-radius: 14px;
+    color: var(--color-text);
+    font-size: var(--font-small);
+}
+
+.cctv-icon > .icon { margin-right: 4px; width: 16px; height: 16px; -unity-background-image-tint-color: var(--color-blue); }
+.cctv-icon:hover { border-color: var(--color-blue); background-color: var(--color-control-hover); }
+
+/* CCTV overlay */
+.cctv__corner { position: absolute; width: 36px; height: 36px; border-color: rgba(244, 246, 248, 0.8); }
+.cctv__corner--tl { left: 0; top: 0; border-left-width: 3px; border-top-width: 3px; }
+.cctv__corner--tr { right: 0; top: 0; border-right-width: 3px; border-top-width: 3px; }
+.cctv__corner--bl { left: 0; bottom: 0; border-left-width: 3px; border-bottom-width: 3px; }
+.cctv__corner--br { right: 0; bottom: 0; border-right-width: 3px; border-bottom-width: 3px; }
+
+.cctv__info {
+    position: absolute;
+    left: var(--space-l);
+    top: var(--space-l);
+    padding: var(--space-s) var(--space-l);
+    background-color: rgba(23, 29, 35, 0.8);
+    border-radius: var(--radius-card);
+}
+
+.cctv__rec { flex-direction: row; align-items: center; margin-bottom: var(--space-xs); color: var(--status-red); }
+.rec-dot { width: 12px; height: 12px; margin-right: var(--space-s); border-radius: 6px; background-color: var(--status-red); }
+.rec-dot--off { opacity: 0.2; }
+.cctv__camera { font-size: var(--font-title); }
+
+.cctv__clock {
+    position: absolute;
+    right: var(--space-l);
+    top: var(--space-l);
+    padding: var(--space-s) var(--space-l);
+    background-color: rgba(23, 29, 35, 0.8);
+    border-radius: var(--radius-card);
+    font-size: var(--font-heading);
+}
+
+.cctv__note {
+    position: absolute;
+    left: 50%;
+    bottom: var(--space-l);
+    translate: -50% 0;
+    padding: var(--space-s) var(--space-l);
+    background-color: rgba(23, 29, 35, 0.8);
+    border-radius: var(--radius-card);
+    color: var(--color-text-muted);
+}
+
+.cctv__back { position: absolute; left: var(--space-l); bottom: var(--space-l); height: 36px; }

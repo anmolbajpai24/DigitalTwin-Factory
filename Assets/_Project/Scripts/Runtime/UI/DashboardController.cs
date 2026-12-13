@@ -7,6 +7,8 @@ using UnityEngine.UIElements;
 namespace Kloudspot.DigitalTwin.UI
 {
     // Owns the UI tree and decides which panels each view shows. Panels fill themselves.
+    // After the Cinemachine brain has moved the camera, so markers do not lag a frame.
+    [DefaultExecutionOrder(100)]
     [RequireComponent(typeof(UIDocument))]
     public sealed class DashboardController : MonoBehaviour
     {
@@ -21,6 +23,9 @@ namespace Kloudspot.DigitalTwin.UI
         private TopBarView topBar;
         private ZoneUI zoneUi;
         private InteriorView interior;
+        private MarkersView markers;
+        private CctvOverlayView cctv;
+        private UnityEngine.Camera mainCamera;
         private readonly List<IDisposable> panels = new();
 
         // Panels closed with their X stay closed until the view changes.
@@ -53,6 +58,11 @@ namespace Kloudspot.DigitalTwin.UI
             interior = new InteriorView(interiorPanel, app, () => Dismiss(interiorPanel));
             panels.Add(interior);
 
+            markers = new MarkersView(root.Q("marker-layer"), app);
+            panels.Add(markers);
+            cctv = new CctvOverlayView(cctvOverlay, app);
+            mainCamera = UnityEngine.Camera.main;
+
             app.Views.Changed += HandleViewChanged;
             app.SetPointerBlocker(IsPointerOverUi);
             Apply();
@@ -62,7 +72,10 @@ namespace Kloudspot.DigitalTwin.UI
         {
             topBar?.Tick();
             interior?.Tick();
+            cctv?.Tick();
         }
+
+        private void LateUpdate() => markers?.Update(mainCamera);
 
         private void OnDestroy()
         {
@@ -89,6 +102,8 @@ namespace Kloudspot.DigitalTwin.UI
         {
             ViewState state = app.Views.State;
             if (state == ViewState.Zone) zoneUi.Show(app.Views.Zone);
+            if (state == ViewState.Cctv) cctv.Show(app.CameraCatalog[app.Views.CctvIndex]);
+            markers.SetView(state);
             Show(factoryPanel, state == ViewState.Overview || state == ViewState.Interior);
             Show(sitePanel, state == ViewState.Overview);
             Show(interiorPanel, state == ViewState.Interior);

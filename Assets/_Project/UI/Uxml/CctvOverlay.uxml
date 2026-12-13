@@ -1,2 +1,21 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:kt="Kloudspot.DigitalTwin.UI">
+    <ui:VisualElement class="cctv__corner cctv__corner--tl" picking-mode="Ignore" />
+    <ui:VisualElement class="cctv__corner cctv__corner--tr" picking-mode="Ignore" />
+    <ui:VisualElement class="cctv__corner cctv__corner--bl" picking-mode="Ignore" />
+    <ui:VisualElement class="cctv__corner cctv__corner--br" picking-mode="Ignore" />
+
+    <ui:VisualElement class="cctv__info" picking-mode="Ignore">
+        <ui:VisualElement class="cctv__rec" picking-mode="Ignore">
+            <ui:VisualElement name="rec-dot" class="rec-dot" picking-mode="Ignore" />
+            <ui:Label text="REC" class="w-700" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="cctv-camera" class="cctv__camera w-700" picking-mode="Ignore" />
+        <ui:Label name="cctv-zone" class="muted" picking-mode="Ignore" />
+    </ui:VisualElement>
+    <ui:Label name="cctv-clock" class="cctv__clock w-600" picking-mode="Ignore" />
+    <ui:Label class="cctv__note" text="Feed opened in web view" picking-mode="Ignore" />
+    <ui:Button name="cctv-back" class="bar-button cctv__back" focusable="false">
+        <ui:VisualElement class="icon icon--arrow-left" picking-mode="Ignore" />
+        <ui:Label text="Back" picking-mode="Ignore" />
+    </ui:Button>
 </ui:UXML>
