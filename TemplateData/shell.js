@@ -180,6 +180,8 @@
         var percent = Math.round(progress * 100);
         if (bar) bar.style.width = percent + "%";
         setText("loader-percent", percent + "%");
+        // At 100% Unity starts drawing (splash, then the scene), so get out of its way
+        if (progress >= 1 && loader) loader.classList.add("loader--done");
       }).then(function (instance) {
         unityInstance = instance;
         window.unityInstance = instance;

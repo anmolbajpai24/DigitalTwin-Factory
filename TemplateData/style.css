@@ -183,7 +183,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .log__name--in { color: var(--blue); }
 .log__name--out { color: var(--green); }
 .log__payload { color: var(--muted); overflow-wrap: anywhere; }
-.log__empty { color: var(--muted); font-family: "Inter", system-ui, sans-serif; }
+.log__list li.log__empty { display: block; color: var(--muted); font-family: "Inter", system-ui, sans-serif; }
 
 @media (max-width: 900px) {
   .small-screen-note { display: block; }
