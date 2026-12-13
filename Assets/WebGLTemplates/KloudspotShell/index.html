@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Factory Digital Twin · Plant 01</title>
+  <link rel="stylesheet" href="TemplateData/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__dot"></span>
+      <h1>Factory Digital Twin · Plant 01</h1>
+    </div>
+    <nav class="commands" aria-label="Twin controls">
+      <button data-command="GoHome" disabled>Home</button>
+      <button data-command="ToggleRoof" disabled>Roof</button>
+      <span class="commands__divider"></span>
+      <button data-command="FocusZone" data-arg="assembly" disabled>Assembly</button>
+      <button data-command="FocusZone" data-arg="packaging" disabled>Packaging</button>
+      <button data-command="FocusZone" data-arg="inspection" disabled>Inspection</button>
+      <button data-command="FocusZone" data-arg="storage" disabled>Storage</button>
+    </nav>
+    <p class="small-screen-note">Best viewed on a desktop browser.</p>
+  </header>
+
+  <main class="stage">
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+
+    <div id="loader" class="loader">
+      <p id="loader-label" class="loader__label">Loading the twin…</p>
+      <div class="loader__track"><div id="loader-bar" class="loader__bar"></div></div>
+      <p id="loader-percent" class="loader__percent">0%</p>
+    </div>
+
+    <aside id="feed-drawer" class="drawer" aria-hidden="true">
+      <div class="drawer__header">
+        <h2>Camera Feed</h2>
+        <button id="feed-close" class="icon-button" aria-label="Close camera feed">✕</button>
+      </div>
+      <div class="feed">
+        <canvas id="feed-canvas" width="384" height="216"></canvas>
+        <span class="feed__live">● LIVE</span>
+        <span class="feed__simulated">SIMULATED FEED</span>
+        <span id="feed-clock" class="feed__clock"></span>
+      </div>
+      <dl class="details">
+        <dt>Camera</dt><dd id="feed-camera">-</dd>
+        <dt>Label</dt><dd id="feed-label">-</dd>
+        <dt>Zone</dt><dd id="feed-zone">-</dd>
+        <dt>Pitch / yaw</dt><dd id="feed-angles">-</dd>
+        <dt>Opened at</dt><dd id="feed-time">-</dd>
+        <dt>Stream</dt><dd id="feed-url" class="details__url">-</dd>
+      </dl>
+      <p class="drawer__note">No real video: a live site would play the stream URL here.</p>
+    </aside>
+  </main>
+
+  <section class="log" aria-label="Event log">
+    <div class="log__header">
+      <h2>Event log</h2>
+      <span class="log__hint">Unity → page events and page → Unity commands</span>
+    </div>
+    <ol id="event-log" class="log__list"></ol>
+  </section>
+
+  <script>
+    // Filled in by Unity at build time
+    window.kloudspotUnityConfig = {
+      loaderUrl: "Build/{{{ LOADER_FILENAME }}}",
+      config: {
+        arguments: [],
+        dataUrl: "Build/{{{ DATA_FILENAME }}}",
+        frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_THREADS
+        workerUrl: "Build/{{{ WORKER_FILENAME }}}",
+#endif
+#if USE_WASM
+        codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#endif
+#if MEMORY_FILENAME
+        memoryUrl: "Build/{{{ MEMORY_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+        symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
+#endif
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}}
+      }
+    };
+  </script>
+  <script src="TemplateData/shell.js"></script>
+</body>
+</html>
