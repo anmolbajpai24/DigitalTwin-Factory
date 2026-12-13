@@ -81,11 +81,12 @@ namespace Kloudspot.DigitalTwin.Tests
         public void CameraFeedPayloadHasTheAgreedKeys()
         {
             var time = new DateTime(2026, 12, 12, 10, 5, 9, DateTimeKind.Utc);
-            string json = new CameraFeedPayload("cctv-storage", "storage", "Storage", "https://example.com/s", 20.5f, 90f, time).ToJson();
+            string json = new CameraFeedPayload("CAM-04", "storage", "Storage", "https://example.com/s", 35.264393f, 211.79891f, time).ToJson();
 
-            StringAssert.Contains("\"cameraId\":\"cctv-storage\"", json);
+            StringAssert.Contains("\"cameraId\":\"CAM-04\"", json);
             StringAssert.Contains("\"zoneId\":\"storage\"", json);
-            StringAssert.Contains("\"pitch\":20.5", json);
+            StringAssert.Contains("\"pitch\":35.3,", json);
+            StringAssert.Contains("\"yaw\":211.8,", json);
             StringAssert.Contains("\"timestamp\":\"2026-12-12T10:05:09Z\"", json);
         }
     }

@@ -12,8 +12,9 @@ namespace Kloudspot.DigitalTwin.Web
         [SerializeField] private string zoneId;
         [SerializeField] private string label;
         [SerializeField] private string streamUrl;
-        [SerializeField] private float pitch;
-        [SerializeField] private float yaw;
+        // Doubles, so JsonUtility writes 35.3 and not the float's 35.29999923706055
+        [SerializeField] private double pitch;
+        [SerializeField] private double yaw;
         [SerializeField] private string timestamp;
 
         public CameraFeedPayload(string cameraId, string zoneId, string label, string streamUrl, float pitch, float yaw, DateTime utcNow)
@@ -22,8 +23,8 @@ namespace Kloudspot.DigitalTwin.Web
             this.zoneId = zoneId;
             this.label = label;
             this.streamUrl = streamUrl;
-            this.pitch = pitch;
-            this.yaw = yaw;
+            this.pitch = Math.Round(pitch, 1);
+            this.yaw = Math.Round(yaw, 1);
             timestamp = utcNow.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture);
         }
 

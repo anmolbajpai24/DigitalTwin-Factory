@@ -68,13 +68,15 @@ namespace Kloudspot.DigitalTwin.Core
 
             cameras.Show(change);
 
-            if (change.Current == ViewState.Cctv) RaiseCameraFeed(cameras.CctvPoints[change.CctvIndex]);
+            if (change.Current == ViewState.Cctv) RaiseCameraFeed(change.CctvIndex);
         }
 
         // UI icons go through Views.ShowCctv too, so a click raises the same event as the C key.
-        private void RaiseCameraFeed(CctvCameraPoint point)
+        // The page sees the same id the twin shows (CAM-05), not the scene object's id.
+        private void RaiseCameraFeed(int index)
         {
-            Web.RaiseCameraFeedClick(new CameraFeedPayload(point.CameraId, point.ZoneId, point.Label, point.StreamUrl,
+            CctvCameraPoint point = cameras.CctvPoints[index];
+            Web.RaiseCameraFeedClick(new CameraFeedPayload(cameraCatalog[index].ShortName, point.ZoneId, point.Label, point.StreamUrl,
                 point.Angle.Pitch, point.Angle.Yaw, DateTime.UtcNow));
         }
     }
