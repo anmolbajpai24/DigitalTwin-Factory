@@ -7,6 +7,9 @@
 /[Bb]uild/
 /[Bb]uilds/
 /[Ll]ogs/
+
+# Burst writes this into the project root during Web builds
+/Data/
 /[Uu]ser[Ss]ettings/
 *.log
 
