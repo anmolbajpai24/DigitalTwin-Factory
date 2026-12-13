@@ -14,7 +14,7 @@ namespace Kloudspot.DigitalTwin.UI
         private const float AxisWidth = 40f;
         private const float LabelHeight = 20f;
         private const float TopPadding = 16f;
-        private const int Ticks = 4;
+        private const int Ticks = 5;
 
         private static readonly CustomStyleProperty<Color> TopProperty = new("--bar-top");
         private static readonly CustomStyleProperty<Color> BottomProperty = new("--bar-bottom");

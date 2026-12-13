@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using Kloudspot.DigitalTwin.Core;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -17,6 +19,10 @@ namespace Kloudspot.DigitalTwin.UI
         private VisualElement zonePanel;
         private VisualElement cctvOverlay;
         private TopBarView topBar;
+        private readonly List<IDisposable> panels = new();
+
+        // Panels closed with their X stay closed until the view changes.
+        private readonly HashSet<VisualElement> dismissed = new();
 
         // Start, not OnEnable: AppRoot has built the model and the UIDocument has built its tree by now.
         private void Start()
@@ -37,6 +43,8 @@ namespace Kloudspot.DigitalTwin.UI
 
             topBar = new TopBarView(root.Q("top-bar"), app);
 
+            panels.Add(new FactoryOverviewView(factoryPanel, app.Facility, () => Dismiss(factoryPanel)));
+
             app.Views.Changed += HandleViewChanged;
             app.SetPointerBlocker(IsPointerOverUi);
             Apply();
@@ -47,19 +55,32 @@ namespace Kloudspot.DigitalTwin.UI
         private void OnDestroy()
         {
             topBar?.Dispose();
+            foreach (IDisposable panel in panels) panel.Dispose();
             if (app != null) app.Views.Changed -= HandleViewChanged;
         }
 
-        private void HandleViewChanged(ViewChange change) => Apply();
+        private void HandleViewChanged(ViewChange change)
+        {
+            dismissed.Clear();
+            Apply();
+        }
+
+        private void Dismiss(VisualElement panel)
+        {
+            dismissed.Add(panel);
+            Apply();
+        }
+
+        private void Show(VisualElement panel, bool wanted) => UiTransitions.SetShown(panel, wanted && !dismissed.Contains(panel));
 
         private void Apply()
         {
             ViewState state = app.Views.State;
-            UiTransitions.SetShown(factoryPanel, state == ViewState.Overview || state == ViewState.Interior);
-            UiTransitions.SetShown(sitePanel, state == ViewState.Overview);
-            UiTransitions.SetShown(interiorPanel, state == ViewState.Interior);
-            UiTransitions.SetShown(zonePanel, state == ViewState.Zone);
-            UiTransitions.SetShown(cctvOverlay, state == ViewState.Cctv);
+            Show(factoryPanel, state == ViewState.Overview || state == ViewState.Interior);
+            Show(sitePanel, state == ViewState.Overview);
+            Show(interiorPanel, state == ViewState.Interior);
+            Show(zonePanel, state == ViewState.Zone);
+            Show(cctvOverlay, state == ViewState.Cctv);
             topBar.Refresh();
         }
 

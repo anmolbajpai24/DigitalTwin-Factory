@@ -377,3 +377,38 @@ Label {
 }
 
 .gallery__row { flex-direction: row; }
+
+/* Cards */
+.card {
+    margin-bottom: var(--space-s);
+    padding: var(--space-m);
+    background-color: var(--color-card);
+    border-width: 1px;
+    border-color: var(--color-card-border);
+    border-radius: var(--radius-card);
+}
+
+.card--last { margin-bottom: 0; }
+.card__row { flex-direction: row; justify-content: space-between; align-items: center; }
+.card__title { margin-bottom: var(--space-s); font-size: var(--font-heading); }
+
+/* Factory Overview */
+.kpi-row {
+    flex-direction: row;
+    margin-bottom: var(--space-m);
+    padding-bottom: var(--space-m);
+    border-bottom-width: 1px;
+    border-color: var(--color-card-border);
+}
+
+.kpi--divided { border-left-width: 1px; border-color: var(--color-card-border); }
+.kpi--blue .kpi__icon { -unity-background-image-tint-color: var(--color-blue); }
+.kpi--amber .kpi__icon { -unity-background-image-tint-color: var(--status-amber); }
+
+.meter--progress { height: 14px; }
+
+.status-block { flex-direction: row; align-items: center; padding: 0 var(--space-m); }
+.legend { flex-grow: 1; margin-left: var(--space-edge); padding: 0 var(--space-l); }
+.legend__row { flex-direction: row; align-items: center; height: 22px; }
+.legend__swatch { width: 12px; height: 12px; margin-right: var(--space-m); border-radius: 3px; }
+.legend__name { flex-grow: 1; }

@@ -1,5 +1,53 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:kt="Kloudspot.DigitalTwin.UI">
+    <kt:PanelHeader name="header" title="Factory Overview" icon="factory" tone="Good" />
     <ui:VisualElement class="panel-body">
-        <ui:Label class="w-600" text="Factory Overview" />
+        <ui:VisualElement class="kpi-row">
+            <kt:KpiTile name="kpi-production" icon="factory" caption="Production" class="kpi--blue" />
+            <kt:KpiTile name="kpi-efficiency" icon="settings" caption="Efficiency" class="kpi--blue kpi--divided" />
+            <kt:KpiTile name="kpi-power" icon="zap" caption="Power" class="kpi--amber kpi--divided" />
+            <kt:KpiTile name="kpi-alerts" icon="triangle-alert" caption="Active Alerts" class="kpi--amber kpi--divided" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="card">
+            <ui:VisualElement class="card__row">
+                <ui:Label class="card__title w-500" text="Production Progress" />
+                <ui:Label name="progress-text" class="muted" />
+            </ui:VisualElement>
+            <kt:OccupancySlider name="progress-bar" class="meter--progress" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="card">
+            <ui:Label class="card__title w-500" text="Machine Status" />
+            <ui:VisualElement class="status-block">
+                <kt:DonutChart name="status-donut" centre-caption="Machines" />
+                <ui:VisualElement class="legend">
+                    <ui:VisualElement class="legend__row">
+                        <ui:VisualElement class="legend__swatch status-dot--good" />
+                        <ui:Label class="legend__name" text="Running" />
+                        <ui:Label name="count-running" class="legend__value w-500" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="legend__row">
+                        <ui:VisualElement class="legend__swatch status-dot--warning" />
+                        <ui:Label class="legend__name" text="Idle" />
+                        <ui:Label name="count-idle" class="legend__value w-500" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="legend__row">
+                        <ui:VisualElement class="legend__swatch status-dot--bad" />
+                        <ui:Label class="legend__name" text="Fault" />
+                        <ui:Label name="count-fault" class="legend__value w-500" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="legend__row">
+                        <ui:VisualElement class="legend__swatch status-dot--neutral" />
+                        <ui:Label class="legend__name" text="Offline" />
+                        <ui:Label name="count-offline" class="legend__value w-500" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="card card--last">
+            <ui:Label class="card__title w-500" text="Zone Output (pcs/hr)" />
+            <kt:BarChart name="zone-chart" />
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
