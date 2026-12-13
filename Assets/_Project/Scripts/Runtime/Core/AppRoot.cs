@@ -30,6 +30,7 @@ namespace Kloudspot.DigitalTwin.Core
         public ZoneRegistry Zones => zones;
         public IReadOnlyList<CameraInfo> CameraCatalog => cameraCatalog;
         public WebBridge Web { get; } = new();
+        public bool LightsOn => roof.LightsOn;
 
         private void Awake()
         {

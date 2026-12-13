@@ -12,6 +12,10 @@ namespace Kloudspot.DigitalTwin.UI
             _ => StatusTone.Good
         };
 
+        // Common indoor CO2 bands in parts per million
+        public static StatusTone AirQuality(float co2Ppm) =>
+            co2Ppm < 800f ? StatusTone.Good : co2Ppm < 1200f ? StatusTone.Warning : StatusTone.Bad;
+
         // A faulted machine outranks a crowded floor.
         public static StatusTone Zone(int faults, OccupancyLevel level)
         {

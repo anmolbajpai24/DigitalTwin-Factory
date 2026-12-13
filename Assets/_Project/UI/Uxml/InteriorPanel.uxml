@@ -1,5 +1,45 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:kt="Kloudspot.DigitalTwin.UI">
+    <kt:PanelHeader name="header" title="Interior" icon="layers" tone="Good" />
     <ui:VisualElement class="panel-body">
-        <ui:Label class="w-600" text="Interior" />
+        <ui:Button name="zone-row-1" class="zone-row" focusable="false">
+            <kt:StatusDot name="dot" />
+            <ui:Label class="zone-row__name w-600" text="Assembly" picking-mode="Ignore" />
+            <ui:VisualElement class="zone-row__occupancy" picking-mode="Ignore">
+                <kt:OccupancySlider name="meter" picking-mode="Ignore" />
+                <ui:Label name="people" class="zone-row__people muted" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="output" class="zone-row__output w-500" picking-mode="Ignore" />
+        </ui:Button>
+        <ui:Button name="zone-row-2" class="zone-row" focusable="false">
+            <kt:StatusDot name="dot" />
+            <ui:Label class="zone-row__name w-600" text="Packaging" picking-mode="Ignore" />
+            <ui:VisualElement class="zone-row__occupancy" picking-mode="Ignore">
+                <kt:OccupancySlider name="meter" picking-mode="Ignore" />
+                <ui:Label name="people" class="zone-row__people muted" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="output" class="zone-row__output w-500" picking-mode="Ignore" />
+        </ui:Button>
+        <ui:Button name="zone-row-3" class="zone-row" focusable="false">
+            <kt:StatusDot name="dot" />
+            <ui:Label class="zone-row__name w-600" text="Inspection" picking-mode="Ignore" />
+            <ui:VisualElement class="zone-row__occupancy" picking-mode="Ignore">
+                <kt:OccupancySlider name="meter" picking-mode="Ignore" />
+                <ui:Label name="people" class="zone-row__people muted" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="output" class="zone-row__output w-500" picking-mode="Ignore" />
+        </ui:Button>
+        <ui:Button name="zone-row-4" class="zone-row zone-row--last" focusable="false">
+            <kt:StatusDot name="dot" />
+            <ui:Label class="zone-row__name w-600" text="Storage" picking-mode="Ignore" />
+            <ui:VisualElement class="zone-row__occupancy" picking-mode="Ignore">
+                <kt:OccupancySlider name="meter" picking-mode="Ignore" />
+                <ui:Label name="people" class="zone-row__people muted" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="output" class="zone-row__output w-500" picking-mode="Ignore" />
+        </ui:Button>
+        <ui:VisualElement class="lights">
+            <kt:IconElement name="lights-icon" icon="lightbulb" class="lights__icon" />
+            <ui:Label name="lights-text" />
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

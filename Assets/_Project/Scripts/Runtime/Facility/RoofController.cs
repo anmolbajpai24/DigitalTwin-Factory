@@ -16,6 +16,8 @@ namespace Kloudspot.DigitalTwin.Facility
 
         public RoofState State { get; private set; } = RoofState.Closed;
 
+        public bool LightsOn => lighting.IsOn;
+
         public void Open()
         {
             if (State == RoofState.Open || State == RoofState.Opening) return;

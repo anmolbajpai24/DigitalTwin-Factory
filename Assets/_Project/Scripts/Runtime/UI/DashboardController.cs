@@ -20,6 +20,7 @@ namespace Kloudspot.DigitalTwin.UI
         private VisualElement cctvOverlay;
         private TopBarView topBar;
         private ZoneUI zoneUi;
+        private InteriorView interior;
         private readonly List<IDisposable> panels = new();
 
         // Panels closed with their X stay closed until the view changes.
@@ -48,13 +49,20 @@ namespace Kloudspot.DigitalTwin.UI
 
             zoneUi = new ZoneUI(zonePanel, app);
             panels.Add(zoneUi);
+            panels.Add(new SiteStatusView(sitePanel, app, () => Dismiss(sitePanel)));
+            interior = new InteriorView(interiorPanel, app, () => Dismiss(interiorPanel));
+            panels.Add(interior);
 
             app.Views.Changed += HandleViewChanged;
             app.SetPointerBlocker(IsPointerOverUi);
             Apply();
         }
 
-        private void Update() => topBar?.Tick();
+        private void Update()
+        {
+            topBar?.Tick();
+            interior?.Tick();
+        }
 
         private void OnDestroy()
         {

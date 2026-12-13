@@ -7,12 +7,14 @@ namespace Kloudspot.DigitalTwin.Telemetry
     {
         public const int FirstShiftHour = 6;
 
-        public ZoneTelemetry(float outputPerHour, float outputChangePercent, float temperatureC, float vibrationMmPerSec,
+        public ZoneTelemetry(float outputPerHour, float outputChangePercent, float temperatureC, float humidityPercent, float co2Ppm, float vibrationMmPerSec,
             float powerKw, int occupancy, int capacity, int footfallToday, IReadOnlyList<float> outputHistory, IReadOnlyList<int> hourlyHeadcount)
         {
             OutputPerHour = outputPerHour;
             OutputChangePercent = outputChangePercent;
             TemperatureC = temperatureC;
+            HumidityPercent = humidityPercent;
+            Co2Ppm = co2Ppm;
             VibrationMmPerSec = vibrationMmPerSec;
             PowerKw = powerKw;
             Occupancy = occupancy;
@@ -25,6 +27,8 @@ namespace Kloudspot.DigitalTwin.Telemetry
         public float OutputPerHour { get; }
         public float OutputChangePercent { get; }
         public float TemperatureC { get; }
+        public float HumidityPercent { get; }
+        public float Co2Ppm { get; }
         public float VibrationMmPerSec { get; }
         public float PowerKw { get; }
         public int Occupancy { get; }

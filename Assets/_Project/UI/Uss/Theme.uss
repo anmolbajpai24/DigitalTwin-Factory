@@ -483,3 +483,65 @@ Label {
     padding-top: 0;
     padding-bottom: 0;
 }
+
+/* Site Status */
+.status-chip {
+    flex-direction: row;
+    align-items: center;
+    height: 24px;
+    margin-bottom: var(--space-s);
+    padding: 0 var(--space-m);
+    background-color: var(--color-control);
+    border-radius: 12px;
+}
+
+.status-chip__text { margin-left: var(--space-s); }
+.people-row { flex-direction: row; margin-bottom: var(--space-m); }
+.figure { flex-grow: 1; flex-basis: 0; }
+.figure__value { font-size: 26px; }
+
+.environment { flex-direction: row; }
+.environment__card { flex-grow: 1; flex-basis: 0; }
+.environment__card--right { margin-left: var(--space-s); }
+.reading { flex-direction: row; align-items: center; min-height: 26px; }
+.reading__icon { margin-right: var(--space-s); }
+.reading__icon--teal { -unity-background-image-tint-color: var(--color-teal); }
+.reading__icon--blue { -unity-background-image-tint-color: var(--color-blue); }
+.reading__value { font-size: var(--font-heading); }
+.reading__note { margin-left: var(--space-xs); }
+.weather-icon { width: 34px; height: 34px; margin-right: var(--space-s); }
+.weather-temperature { font-size: 26px; }
+.footnote { margin-top: var(--space-xs); font-size: 11px; }
+
+.badge {
+    margin-bottom: var(--space-s);
+    padding: 1px var(--space-s);
+    border-radius: 8px;
+    background-color: var(--status-amber);
+    color: #20272f;
+    font-size: 11px;
+}
+
+/* Interior panel */
+.zone-row {
+    flex-direction: row;
+    align-items: center;
+    height: 56px;
+    margin: 0 0 var(--space-s) 0;
+    padding: 0 var(--space-m);
+    background-color: var(--color-card);
+    border-width: 1px;
+    border-color: var(--color-card-border);
+    border-radius: var(--radius-card);
+    color: var(--color-text);
+}
+
+.zone-row:hover { background-color: var(--color-control-hover); border-color: var(--color-blue); }
+.zone-row__name { width: 92px; margin-left: var(--space-m); -unity-text-align: middle-left; }
+.zone-row__occupancy { flex-grow: 1; margin: 0 var(--space-m); }
+.zone-row__people { margin-top: var(--space-xs); font-size: var(--font-small); }
+.zone-row__output { width: 88px; -unity-text-align: middle-right; }
+
+.lights { flex-direction: row; align-items: center; }
+.lights__icon { margin-right: var(--space-s); -unity-background-image-tint-color: var(--status-grey); }
+.lights__icon--on { -unity-background-image-tint-color: var(--status-amber); }

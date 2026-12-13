@@ -1,5 +1,67 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:kt="Kloudspot.DigitalTwin.UI">
+    <kt:PanelHeader name="header" title="Site Status" icon="building-2" tone="Good" />
     <ui:VisualElement class="panel-body">
-        <ui:Label class="w-600" text="Site Status" />
+        <ui:VisualElement class="card">
+            <ui:VisualElement class="card__row">
+                <ui:Label class="card__title w-500" text="People" />
+                <ui:VisualElement name="chip" class="status-chip">
+                    <kt:StatusDot name="chip-dot" />
+                    <ui:Label name="chip-text" class="status-chip__text w-600" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="people-row">
+                <ui:VisualElement class="figure">
+                    <ui:Label name="footfall" class="figure__value w-700" />
+                    <ui:Label class="muted" text="Footfall today" />
+                </ui:VisualElement>
+                <ui:VisualElement class="figure">
+                    <ui:Label name="on-site" class="figure__value w-700" />
+                    <ui:Label class="muted" text="On site / capacity" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <kt:OccupancySlider name="site-occupancy" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="environment">
+            <ui:VisualElement class="card card--last environment__card">
+                <ui:Label class="card__title w-500" text="Indoor" />
+                <ui:VisualElement class="reading">
+                    <kt:IconElement icon="thermometer" class="reading__icon reading__icon--teal" />
+                    <ui:Label name="indoor-temperature" class="reading__value w-600" />
+                </ui:VisualElement>
+                <ui:VisualElement class="reading">
+                    <kt:IconElement icon="droplets" class="reading__icon reading__icon--blue" />
+                    <ui:Label name="indoor-humidity" class="reading__value w-600" />
+                </ui:VisualElement>
+                <ui:VisualElement class="reading">
+                    <kt:IconElement icon="wind" class="reading__icon reading__icon--teal" />
+                    <ui:Label name="indoor-co2" class="reading__value w-600" />
+                </ui:VisualElement>
+                <ui:VisualElement class="reading">
+                    <kt:StatusDot name="air-dot" />
+                    <ui:Label name="air-text" class="reading__note muted" />
+                </ui:VisualElement>
+                <ui:Label class="footnote muted" text="Zone average, simulated" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="card card--last environment__card environment__card--right">
+                <ui:VisualElement class="card__row">
+                    <ui:Label class="card__title w-500" text="Outdoor" />
+                    <ui:Label name="cached" class="badge w-600 hidden" text="cached" />
+                </ui:VisualElement>
+                <ui:VisualElement class="reading">
+                    <ui:VisualElement name="weather-icon" class="icon weather-icon" />
+                    <ui:Label name="outdoor-temperature" class="weather-temperature w-700" text="--" />
+                </ui:VisualElement>
+                <ui:Label name="condition" class="w-500" text="Loading weather" />
+                <ui:Label name="outdoor-humidity" class="muted" />
+                <ui:VisualElement class="reading">
+                    <kt:IconElement icon="map-pin" class="reading__icon" />
+                    <ui:Label name="place" class="reading__note" />
+                </ui:VisualElement>
+                <ui:Label name="updated" class="footnote muted" />
+                <ui:Label class="footnote muted" text="Weather by Open-Meteo" />
+            </ui:VisualElement>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

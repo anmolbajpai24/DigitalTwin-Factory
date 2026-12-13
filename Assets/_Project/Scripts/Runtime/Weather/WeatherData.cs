@@ -23,6 +23,9 @@ namespace Kloudspot.DigitalTwin.Weather
         // True when this is the saved result from an earlier run, not a fresh reading.
         public bool FromCache { get; }
 
+        // The same reading, marked as old after a failed refresh.
+        public WeatherData AsCached() => new(TemperatureC, HumidityPercent, WeatherCode, IsDay, WindSpeedKmh, ObservedAt, true);
+
         public string Label => WmoWeatherCodes.Label(WeatherCode);
         public string IconKey => WmoWeatherCodes.IconKey(WeatherCode, IsDay);
     }
