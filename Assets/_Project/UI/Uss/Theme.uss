@@ -434,8 +434,12 @@ Label {
 .rate__icon { width: 40px; height: 40px; margin-right: var(--space-m); -unity-background-image-tint-color: var(--color-blue); }
 .rate__line { flex-direction: row; align-items: center; }
 .rate__value { font-size: 22px; }
-.rate__change { margin-left: var(--space-m); color: var(--status-green); }
-.rate__change--down { color: var(--status-red); }
+.rate__change { flex-direction: row; align-items: center; margin-left: var(--space-m); }
+.rate__change-icon { width: 16px; height: 16px; margin-right: var(--space-xs); -unity-background-image-tint-color: var(--status-green); }
+.rate__change-text { color: var(--status-green); }
+/* No trending-down icon in the set, so the up arrow is flipped */
+.rate__change--down .rate__change-icon { scale: 1 -1; -unity-background-image-tint-color: var(--status-red); }
+.rate__change--down .rate__change-text { color: var(--status-red); }
 .rate__spark { flex-grow: 1; height: 48px; margin-left: var(--space-m); }
 
 .sensor-row { flex-direction: row; }

@@ -25,7 +25,8 @@ namespace Kloudspot.DigitalTwin.UI
         private readonly VisualElement productionPage;
         private readonly VisualElement peoplePage;
         private readonly Label machines, machinesCaption, running, idle, fault;
-        private readonly Label rate, rateChange, temperature, vibration, power;
+        private readonly Label rate, rateChangeText, temperature, vibration, power;
+        private readonly VisualElement rateChange;
         private readonly AreaLineChart sparkline, trend, occupancyChart;
         private readonly DropdownField range;
         private readonly Label headcount, thresholdText, footfall, peakText;
@@ -52,7 +53,8 @@ namespace Kloudspot.DigitalTwin.UI
             idle = root.Q<Label>("idle");
             fault = root.Q<Label>("fault");
             rate = root.Q<Label>("rate");
-            rateChange = root.Q<Label>("rate-change");
+            rateChange = root.Q("rate-change");
+            rateChangeText = root.Q<Label>("rate-change-text");
             temperature = root.Q<Label>("temperature");
             vibration = root.Q<Label>("vibration");
             power = root.Q<Label>("power");
@@ -136,7 +138,8 @@ namespace Kloudspot.DigitalTwin.UI
 
             rate.text = $"{UiFormat.Whole(data.OutputPerHour)} pcs/hr";
             bool down = data.OutputChangePercent < 0f;
-            rateChange.text = $"{(down ? "▼ " : "▲ +")}{UiFormat.One(data.OutputChangePercent)}%";
+            // An icon, not a text arrow: the Inter font has no triangle glyph and the web build has no fallback
+            rateChangeText.text = $"{(down ? "" : "+")}{UiFormat.One(data.OutputChangePercent)}%";
             rateChange.EnableInClassList("rate__change--down", down);
             sparkline.SetData(TimeSeries.Latest(data.OutputHistory, ZoneTelemetry.StepsPerHour + 1));
 

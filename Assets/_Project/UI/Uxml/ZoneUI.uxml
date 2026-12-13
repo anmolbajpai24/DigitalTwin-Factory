@@ -28,7 +28,10 @@
                     <ui:Label class="w-500" text="Production Rate" />
                     <ui:VisualElement class="rate__line">
                         <ui:Label name="rate" class="rate__value w-700" />
-                        <ui:Label name="rate-change" class="rate__change w-600" />
+                        <ui:VisualElement name="rate-change" class="rate__change">
+                            <kt:IconElement icon="trending-up" class="rate__change-icon" />
+                            <ui:Label name="rate-change-text" class="rate__change-text w-600" />
+                        </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <kt:AreaLineChart name="sparkline" sparkline="true" class="rate__spark" />
