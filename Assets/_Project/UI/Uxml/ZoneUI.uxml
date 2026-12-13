@@ -3,7 +3,7 @@
     <kt:TabBar name="tabs" tabs="Production,People" />
     <ui:VisualElement class="panel-body">
         <ui:VisualElement name="page-production">
-            <ui:VisualElement class="stat-row">
+            <ui:VisualElement name="stat-row" class="stat-row">
                 <ui:VisualElement class="stat">
                     <kt:IconElement icon="server" class="stat__icon" />
                     <ui:VisualElement><ui:Label name="machines" class="stat__value w-600" /><ui:Label name="machines-caption" class="muted" text="Machines" /></ui:VisualElement>

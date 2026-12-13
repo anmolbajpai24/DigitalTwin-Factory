@@ -59,6 +59,7 @@ namespace Kloudspot.DigitalTwin.UI
             panels.Add(interior);
 
             markers = new MarkersView(root.Q("marker-layer"), app);
+            markers.SetObstacles(new[] { factoryPanel, sitePanel, interiorPanel, zonePanel, root.Q("top-bar") });
             panels.Add(markers);
             cctv = new CctvOverlayView(cctvOverlay, app);
             mainCamera = UnityEngine.Camera.main;

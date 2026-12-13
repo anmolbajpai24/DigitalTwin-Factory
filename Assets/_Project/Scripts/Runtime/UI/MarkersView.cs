@@ -98,6 +98,8 @@ namespace Kloudspot.DigitalTwin.UI
 
         public void Update(UnityEngine.Camera camera) => layer.Update(camera);
 
+        public void SetObstacles(VisualElement[] panels) => layer.SetObstacles(panels);
+
         private void Refresh()
         {
             TelemetrySnapshot data = app.Facility.Snapshot;

@@ -10,7 +10,14 @@ namespace Kloudspot.DigitalTwin.Facility
             new[] { "AssemblyCell_", "CNC_", "PartsPallet_", "ToolCabinet_" },
             new[] { "PackingTable_", "Packing_Pallet_", "RollerConveyor_", "StretchWrapper_" },
             new[] { "CMM_", "LabBench_", "QC_", "SurfacePlate_" },
-            new[] { "Rack_", "Staging_Pallet_" }
+            // Forklift_01 works the racks; Forklift_02 belongs to the dispatch dock below
+            new[] { "Rack_", "Staging_Pallet_", "Forklift_01" }
+        };
+
+        // The loading dock outside the four zones. It has a CCTV camera but no zone panel.
+        private static readonly string[] DispatchPrefixes =
+        {
+            "Dispatch_Pallet_", "Dock_Pallet_", "Dock_Leveller", "Box_Truck", "Forklift_02"
         };
 
         private static readonly string[] MachinePrefixes =
@@ -33,6 +40,8 @@ namespace Kloudspot.DigitalTwin.Facility
         }
 
         public static bool IsMachine(string objectName) => StartsWithAny(objectName, MachinePrefixes);
+
+        public static bool IsDispatch(string objectName) => StartsWithAny(objectName, DispatchPrefixes);
 
         private static bool StartsWithAny(string name, string[] prefixes)
         {

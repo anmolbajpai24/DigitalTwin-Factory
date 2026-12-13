@@ -32,6 +32,7 @@ namespace Kloudspot.DigitalTwin.UI
         private readonly OccupancySlider occupancy;
         private readonly BarChart peakChart;
         private readonly VisualElement cameraButtons;
+        private readonly VisualElement statRow;
 
         private readonly int[] rangeHours = { 1, 4, 8 };
         private readonly List<int> peakIndices = new();
@@ -66,6 +67,7 @@ namespace Kloudspot.DigitalTwin.UI
             occupancy = root.Q<OccupancySlider>("occupancy");
             peakChart = root.Q<BarChart>("peak-chart");
             cameraButtons = root.Q("camera-buttons");
+            statRow = root.Q("stat-row");
 
             range.choices = new List<string> { "Last 1 Hour", "Last 4 Hours", "Last 8 Hours" };
             range.index = 0;
@@ -123,8 +125,11 @@ namespace Kloudspot.DigitalTwin.UI
 
         private void RefreshProduction(ZoneTelemetry data, ZoneStats stats)
         {
+            // A zone with no machines shows no machine row rather than a line of zeros
+            statRow.EnableInClassList("hidden", stats.Total == 0);
             machines.text = UiFormat.Whole(stats.Total);
-            machinesCaption.text = stats.Offline > 0 ? $"Machines ({stats.Offline} off)" : "Machines";
+            string noun = UiFormat.Machines(stats.Total);
+            machinesCaption.text = stats.Offline > 0 ? $"{noun} ({stats.Offline} off)" : noun;
             running.text = UiFormat.Whole(stats.Running);
             idle.text = UiFormat.Whole(stats.Idle);
             fault.text = UiFormat.Whole(stats.Fault);
