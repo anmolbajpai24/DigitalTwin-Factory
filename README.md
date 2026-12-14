@@ -43,7 +43,7 @@ The brief is `Docs/Reference/Digital twin Requirements.docx`. Paths are under `A
 2. Open the project folder in Unity Hub.
 3. Open `Assets/_Project/Scenes/DigitalTwin.unity` and press Play. The Game view works best at 16:9.
 
-The active platform is **Web**. To work on Windows, open File > Build Profiles, choose Windows and click Switch Platform. Both platforms use the PC quality level.
+A fresh clone opens on the Windows platform. To build for the browser, add Web Build Support in Unity Hub and switch to Web in File > Build Profiles. Both platforms use the PC quality level.
 
 EditMode tests (93) are in `Assets/_Project/Scripts/Tests/EditMode`; run them from Window > General > Test Runner.
 
